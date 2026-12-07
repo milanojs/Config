@@ -4,12 +4,12 @@
 
 Host *
   Compression yes                           # Enable compression for SSH traffic
-  ConnectTimeout 10                          # Set a timeout of 5 seconds for establishing connections
-  ConnectionAttempts 2                   # Try twice to connect before giving up
+  ConnectTimeout 30                         # INCREASED: Give a heavily loaded server more time to respond
+  ConnectionAttempts 3                      # Increased retries so transient overloads don't drop your first try
 
   LogLevel INFO                            # Set log level to DEBUG for detailed output, INFO or ERROR 
   ServerAliveInterval 180                   # Send a keep-alive message every 180 seconds (3 minutes)
-  ServerAliveCountMax 7                     # Disconnect after 7 failed keep-alive messages (1260 seconds or 21 minutes)
+  ServerAliveCountMax 10                     # Disconnect after 7 failed keep-alive messages (1260 seconds or 21 minutes)
   TCPKeepAlive yes                          # Enable TCP-level keep-alive messages
   ForwardX11 yes                            # Enable X11 forwarding (allow graphical apps from remote server)
   StrictHostKeyChecking no                  # Automatically accept new host keys (use with caution)
